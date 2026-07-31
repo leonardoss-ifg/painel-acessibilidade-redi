@@ -1,0 +1,171 @@
+        <!-- Botão de Acessibilidade -->
+<div>
+  <button onclick="toggleAccessibilityPanel()"
+          class="accessibility-button"
+          aria-controls="accessibility-panel"
+          aria-expanded="false">
+    <i class="fas fa-universal-access" aria-hidden="true"></i> Acessibilidade
+  </button>
+
+  <aside id="accessibility-panel" class="accessibility-panel" aria-label="Painel de Acessibilidade">
+    <div class="panel-header">
+      <div class="panel-header-left">
+        <h2>Acessibilidade</h2>
+      </div>
+
+      <div class="panel-header-right">
+        <button class="header-btn" type="button" onclick="confirmReset()" title="Restaurar configurações">
+          <i class="fas fa-undo" aria-hidden="true"></i>
+          <span>Restaurar</span>
+        </button>
+
+
+        <button class="close-btn" type="button" onclick="toggleAccessibilityPanel()"
+                aria-label="Fechar painel" title="Fechar">
+          ×
+        </button>
+      </div>
+    </div>
+
+    <div class="panel-body">
+      <!-- AJUSTES DE CONTEÚDO -->
+      <section class="panel-section" aria-labelledby="sec-conteudo">
+        <div class="section-title">
+          <h3 id="sec-conteudo">Ajustes de Conteúdo</h3>
+        </div>
+
+        <div class="grid-2">
+          <button class="a11y-btn"
+                  id="btn-highlight-titles"
+                  type="button"
+                  aria-pressed="false"
+                  onclick="toggleHighlightTitles()">
+            <span class="btn-title">Destacar títulos</span>
+          </button>
+
+          <button class="a11y-btn"
+                  id="btn-highlight-links"
+                  type="button"
+                  aria-pressed="false"
+                  onclick="toggleHighlightLinks()">
+            <span class="btn-title">Destacar links</span>
+          </button>
+
+          <div class="a11y-card" id="aumentar-texto">
+            <div class="card-title">Aumentar Texto</div>
+            <div class="segmented">
+              <button type="button" class="seg-btn" onclick="setTextSize(1)">+</button>
+              <button type="button" class="seg-btn" onclick="setTextSize(2)">++</button>
+              <button type="button" class="seg-btn" onclick="setTextSize(3)">+++</button>
+            </div>
+          </div>
+
+          <div class="a11y-card" id="line-height-card">
+            <div class="card-title">Altura da linha</div>
+            <div class="segmented">
+              <button type="button" class="seg-btn" onclick="setLineHeight(1)">1.5</button>
+              <button type="button" class="seg-btn" onclick="setLineHeight(2)">1.8</button>
+              <button type="button" class="seg-btn" onclick="setLineHeight(3)">2</button>
+            </div>
+          </div>
+
+          <button class="a11y-btn full-row"
+                  id="btn-expandables"
+                  type="button"
+                  aria-pressed="false"
+                  onclick="toggleExpandableButtons()">
+            <span class="btn-title">Botões expansíveis</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- AJUSTES DE COR -->
+      <section class="panel-section" aria-labelledby="sec-cor">
+        <div class="section-title">
+          <h3 id="sec-cor">Ajustes de Cor</h3>
+        </div>
+
+        <div class="grid-2">
+          <button class="a11y-btn"
+                  id="btn-contrast-dark"
+                  type="button"
+                  aria-pressed="false"
+                  onclick="setContrastMode('dark')">
+            <span class="btn-title">Contraste escuro</span>
+          </button>
+
+          <button class="a11y-btn"
+                  id="btn-contrast-light"
+                  type="button"
+                  aria-pressed="false"
+                  onclick="setContrastMode('light')">
+            <span class="btn-title">Contraste claro</span>
+          </button>
+
+          <button class="a11y-btn"
+                  id="btn-low-sat"
+                  type="button"
+                  aria-pressed="false"
+                  onclick="toggleLowSaturation()">
+            <span class="btn-title">Saturação baixa</span>
+          </button>
+
+          <button class="a11y-btn"
+                  id="btn-grayscale"
+                  type="button"
+                  aria-pressed="false"
+                  onclick="toggleGrayscale()">
+            <span class="btn-title">Escala cinza</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- AJUSTE DE ORIENTAÇÃO -->
+      <section class="panel-section" aria-labelledby="sec-orientacao">
+        <div class="section-title">
+          <h3 id="sec-orientacao">Ajuste de Orientação</h3>
+        </div>
+
+        <div class="grid-2">
+          <button class="a11y-btn"
+                  id="btn-cursor-black"
+                  type="button"
+                  aria-pressed="false"
+                  onclick="setBigCursor('black')">
+            <span class="btn-title">Cursor grande (preto)</span>
+          </button>
+
+          <button class="a11y-btn"
+                  id="btn-cursor-white"
+                  type="button"
+                  aria-pressed="false"
+                  onclick="setBigCursor('white')">
+            <span class="btn-title">Cursor grande (branco)</span>
+          </button>
+
+          <button class="a11y-btn"
+                  id="btn-reading-mask"
+                  type="button"
+                  aria-pressed="false"
+                  onclick="toggleReadingMask()">
+            <span class="btn-title">Máscara de leitura</span>
+          </button>
+
+          <button class="a11y-btn"
+                  id="btn-reading-guide"
+                  type="button"
+                  aria-pressed="false"
+                  onclick="toggleReadingGuide()">
+            <span class="btn-title">Guia de leitura</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+  </aside>
+
+  <!-- overlays -->
+  <div id="reading-mask" class="reading-mask" hidden></div>
+  <div id="reading-guide" class="reading-guide" hidden></div>
+</div>
+<!-- Fim do botão de acessibilidade -->

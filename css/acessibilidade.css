@@ -1,0 +1,642 @@
+/* =========================================================
+   BOTÃO + PAINEL (tema original: #002147)
+   ========================================================= */
+
+.accessibility-button{
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 9999;
+
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #002147;
+  color: #fff;
+  font-size: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+}
+
+/* Quando o painel estiver aberto, oculta o botão flutuante */
+body.a11y-panel-open .accessibility-button{
+  display: none !important;
+}
+
+.accessibility-panel{
+  position: fixed;
+  top: 0;
+  right: -360px;
+  width: 360px;
+  height: 100vh;
+  background: #fff;
+  z-index: 9998;
+  box-shadow: -8px 0 22px rgba(0,0,0,.25);
+  transition: right .25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.accessibility-panel.open{ right: 0; }
+
+.panel-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: #002147;
+  color: #fff;
+}
+
+.panel-header h2{
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.panel-header-right{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-btn{
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  border: 0;
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.close-btn{
+  border: 0;
+  background: #c1121f !important;
+  color: #fff !important;       
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.close-btn:hover{
+  filter: brightness(.9);
+}
+
+.panel-body{
+  padding: 12px 12px 0 12px;
+  overflow: auto;
+}
+
+.panel-section{
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.section-title{
+  padding: 10px 12px;
+  background: #f5f7fb;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.section-title h3{
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: #0b1b2b;
+}
+
+.grid-2{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 12px;
+}
+
+.a11y-btn{
+  text-align: left;
+  padding: 10px 10px;
+  border: 1px solid #d9e2ef;
+  background: #eef4ff;
+  border-radius: 10px;
+  cursor: pointer;
+  min-height: 56px;
+}
+
+.a11y-btn:hover{ filter: brightness(.98); }
+
+.btn-title{
+  display: block;
+  font-weight: 800;
+  font-size: 13px;
+  color: #0b1b2b;
+}
+
+.btn-desc{
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: #314a60;
+}
+
+.a11y-card{
+  border: 1px solid #d9e2ef;
+  background: #eef4ff;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.card-title{
+  font-weight: 800;
+  font-size: 13px;
+  color: #0b1b2b;
+  margin-bottom: 8px;
+}
+
+.segmented{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.seg-btn{
+  border: 1px solid #c9d6e8;
+  background: #fff;
+  border-radius: 10px;
+  padding: 8px 0;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.panel-footer{
+  padding: 10px 14px;
+  border-top: 1px solid #e6e6e6;
+  font-size: 13px;
+  color: #333;
+  margin-top: auto;
+}
+
+/* =========================================================
+   EFEITOS NO SITE (Obs. só acontecem no escopo do site: #a11y-scope)
+   ========================================================= */
+
+/* =========================
+   DESTACAR LINKS
+   ========================= */
+#a11y-scope.a11y-links-highlight a[href]{
+  background: #fff3a0 !important;
+  color: #001a33 !important;
+  text-decoration: none !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 9999px rgba(255, 243, 160, 1) !important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+#a11y-scope.a11y-links-highlight .navbar-nav > li > a{
+  box-shadow:
+    inset -2px 0 0 rgba(0,33,71,.85),
+    inset 0 0 0 9999px rgba(255,243,160,1) !important;
+}
+
+#a11y-scope.a11y-links-highlight .navbar-nav > li:last-child > a{
+  box-shadow: inset 0 0 0 9999px rgba(255,243,160,1) !important;
+}
+
+#a11y-scope.a11y-links-highlight a[href]:hover{
+  filter: brightness(.97);
+}
+
+#a11y-scope.a11y-links-highlight a[href]:focus,
+#a11y-scope.a11y-links-highlight a[href]:focus-visible{
+  outline: none !important;
+  background: #ffe36a !important;
+}
+
+#a11y-scope.a11y-links-highlight a.btn,
+#a11y-scope.a11y-links-highlight a.button,
+#a11y-scope.a11y-links-highlight a[class*="btn"]{
+  text-decoration: none !important;
+}
+
+/* =========================
+   DESTACAR TÍTULOS
+   ========================= */
+#a11y-scope.a11y-titles-highlight h1,
+#a11y-scope.a11y-titles-highlight h2,
+#a11y-scope.a11y-titles-highlight h3,
+#a11y-scope.a11y-titles-highlight h4,
+#a11y-scope.a11y-titles-highlight h5,
+#a11y-scope.a11y-titles-highlight h6{
+  display: inline-block !important;
+  background: #fff3a0 !important;
+  color: #001a33 !important;
+  border-radius: 0 !important;
+  padding: 2px 6px !important;
+  text-decoration: none !important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  box-shadow: none !important;
+}
+
+#a11y-scope.a11y-titles-highlight h1 a,
+#a11y-scope.a11y-titles-highlight h2 a,
+#a11y-scope.a11y-titles-highlight h3 a,
+#a11y-scope.a11y-titles-highlight h4 a,
+#a11y-scope.a11y-titles-highlight h5 a,
+#a11y-scope.a11y-titles-highlight h6 a{
+  color: #001a33 !important;
+  text-decoration: none !important;
+}
+
+/* ===== Tamanho do texto (escopo) ===== */
+#a11y-scope.a11y-text-1 { font-size: 125% !important; }
+#a11y-scope.a11y-text-2 { font-size: 150% !important; }
+#a11y-scope.a11y-text-3 { font-size: 180% !important; }
+
+/* Botão ativo do controle de texto */
+#a11y-scope.a11y-text-1 #aumentar-texto .seg-btn:nth-child(1),
+#a11y-scope.a11y-text-2 #aumentar-texto .seg-btn:nth-child(2),
+#a11y-scope.a11y-text-3 #aumentar-texto .seg-btn:nth-child(3){
+  background: #002147 !important;
+  color: #fff !important;
+  border-color: #002147 !important;
+}
+
+/* ===== Altura da linha (escopo) ===== */
+#a11y-scope.a11y-line-1 { line-height: 1.5 !important; }
+#a11y-scope.a11y-line-2 { line-height: 1.8 !important; }
+#a11y-scope.a11y-line-3 { line-height: 2.0 !important; }
+
+#a11y-scope.a11y-line-1 p, #a11y-scope.a11y-line-1 li, #a11y-scope.a11y-line-1 td, #a11y-scope.a11y-line-1 th,
+#a11y-scope.a11y-line-2 p, #a11y-scope.a11y-line-2 li, #a11y-scope.a11y-line-2 td, #a11y-scope.a11y-line-2 th,
+#a11y-scope.a11y-line-3 p, #a11y-scope.a11y-line-3 li, #a11y-scope.a11y-line-3 td, #a11y-scope.a11y-line-3 th{
+  line-height: inherit !important;
+}
+
+/* Botão ativo: Altura da linha */
+#a11y-scope.a11y-line-1 #line-height-card .seg-btn:nth-child(1),
+#a11y-scope.a11y-line-2 #line-height-card .seg-btn:nth-child(2),
+#a11y-scope.a11y-line-3 #line-height-card .seg-btn:nth-child(3){
+  background: #002147 !important;
+  color: #fff !important;
+  border-color: #002147 !important;
+}
+
+/* Botão "Botões expansíveis" ocupando 2 colunas */
+.grid-2 .a11y-btn.full-row{
+  grid-column: 1 / -1;
+}
+
+/* =========================
+   DESTACAR ITENS EXPANSÍVEIS
+   ========================= */
+#a11y-scope.a11y-expand-buttons a[aria-expanded],
+#a11y-scope.a11y-expand-buttons button[aria-expanded],
+#a11y-scope.a11y-expand-buttons [data-toggle="collapse"],
+#a11y-scope.a11y-expand-buttons [data-toggle="dropdown"],
+#a11y-scope.a11y-expand-buttons .dropdown-toggle,
+#a11y-scope.a11y-expand-buttons .collapsible,
+#a11y-scope.a11y-expand-buttons .collapse-toggle,
+#a11y-scope.a11y-expand-buttons .panel-heading a,
+#a11y-scope.a11y-expand-buttons .panel-title a{
+  display: inline-block;
+  background: #fff3a0 !important;
+  color: #001a33 !important;
+  border-radius: 0 !important;
+  padding: 2px 6px !important;
+  text-decoration: none !important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  box-shadow: none !important;
+}
+
+#a11y-scope.a11y-expand-buttons a[aria-expanded="true"],
+#a11y-scope.a11y-expand-buttons button[aria-expanded="true"]{
+  background: #ffe36a !important;
+}
+
+/* =========================
+   CONTRASTE ESCURO (escopo)
+   ========================= */
+#a11y-scope.a11y-contrast-dark{
+  background: #0b0f14 !important;
+  color: #f2f5f7 !important;
+}
+
+#a11y-scope.a11y-contrast-dark,
+#a11y-scope.a11y-contrast-dark p,
+#a11y-scope.a11y-contrast-dark li,
+#a11y-scope.a11y-contrast-dark td,
+#a11y-scope.a11y-contrast-dark th,
+#a11y-scope.a11y-contrast-dark label{
+  color: #f2f5f7 !important;
+}
+
+#a11y-scope.a11y-contrast-dark a{
+  color: #7dd3fc !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+}
+
+#a11y-scope.a11y-contrast-dark a:hover{
+  color: #a5e6ff !important;
+}
+
+#a11y-scope.a11y-contrast-dark a:focus,
+#a11y-scope.a11y-contrast-dark a:focus-visible{
+  outline: 3px solid #ffd54a !important;
+  outline-offset: 2px;
+}
+
+#a11y-scope.a11y-contrast-dark h1,
+#a11y-scope.a11y-contrast-dark h2,
+#a11y-scope.a11y-contrast-dark h3,
+#a11y-scope.a11y-contrast-dark h4,
+#a11y-scope.a11y-contrast-dark h5,
+#a11y-scope.a11y-contrast-dark h6{
+  color: #ffffff !important;
+}
+
+#a11y-scope.a11y-contrast-dark .container,
+#a11y-scope.a11y-contrast-dark .well,
+#a11y-scope.a11y-contrast-dark .panel,
+#a11y-scope.a11y-contrast-dark .panel-heading,
+#a11y-scope.a11y-contrast-dark .panel-body,
+#a11y-scope.a11y-contrast-dark .alert,
+#a11y-scope.a11y-contrast-dark table,
+#a11y-scope.a11y-contrast-dark .table,
+#a11y-scope.a11y-contrast-dark .breadcrumb{
+  background: #121a24 !important;
+  color: #f2f5f7 !important;
+  border-color: rgba(255,255,255,.12) !important;
+}
+
+#a11y-scope.a11y-contrast-dark input,
+#a11y-scope.a11y-contrast-dark textarea,
+#a11y-scope.a11y-contrast-dark select{
+  background: #0f1620 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255,255,255,.22) !important;
+}
+
+/* =========================
+   CONTRASTE CLARO (escopo)
+   ========================= */
+#a11y-scope.a11y-contrast-light{
+  background: #f7f9fc !important;
+  color: #0b0f14 !important;
+}
+
+#a11y-scope.a11y-contrast-light,
+#a11y-scope.a11y-contrast-light p,
+#a11y-scope.a11y-contrast-light li,
+#a11y-scope.a11y-contrast-light td,
+#a11y-scope.a11y-contrast-light th,
+#a11y-scope.a11y-contrast-light label{
+  color: #0b0f14 !important;
+}
+
+#a11y-scope.a11y-contrast-light a{
+  color: #003a8c !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+}
+
+#a11y-scope.a11y-contrast-light a:hover{
+  color: #001f4d !important;
+}
+
+#a11y-scope.a11y-contrast-light a:focus,
+#a11y-scope.a11y-contrast-light a:focus-visible{
+  outline: 3px solid #ff7a00 !important;
+  outline-offset: 2px;
+}
+
+/* ===== CONTRASTE CLARO: topo + rodapé (escopo) ===== */
+#a11y-scope.a11y-contrast-light .navbar,
+#a11y-scope.a11y-contrast-light .navbar-default,
+#a11y-scope.a11y-contrast-light .navbar-inverse{
+  background: #e9edf2 !important;
+  border-color: #cfd6de !important;
+  box-shadow: none !important;
+}
+
+#a11y-scope.a11y-contrast-light footer,
+#a11y-scope.a11y-contrast-light .footer,
+#a11y-scope.a11y-contrast-light #footer,
+#a11y-scope.a11y-contrast-light #ds-footer{
+  background: #e9edf2 !important;
+  color: #1b2430 !important;
+  border-top: 1px solid #cfd6de !important;
+}
+
+/* ---- Filtros (escopo) ---- */
+/* ================================
+   Filtros visuais SEM quebrar o navbar-fixed-top
+   (NÃO aplicar filter no #a11y-scope)
+   ================================ */
+
+/* Saturação baixa: aplicar no header + conteúdo */
+#a11y-scope.a11y-low-sat header.navbar-fixed-top,
+#a11y-scope.a11y-low-sat main,
+#a11y-scope.a11y-low-sat footer {
+  filter: saturate(0.35) !important;
+}
+
+/* Escala cinza: aplicar no header + conteúdo */
+#a11y-scope.a11y-grayscale header.navbar-fixed-top,
+#a11y-scope.a11y-grayscale main,
+#a11y-scope.a11y-grayscale footer {
+  filter: grayscale(1) !important;
+}
+
+
+/* ---- Cursor grande (GLOBAL) ---- */
+
+/* Cursor preto */
+html.a11y-cursor-black,
+html.a11y-cursor-black *{
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><path d='M6 4 L6 36 L14 28 L20 44 L26 42 L20 26 L34 26 Z' fill='black' stroke='white' stroke-width='2'/></svg>") 6 4, auto !important;
+}
+
+/* Cursor Branco */
+html.a11y-cursor-white,
+html.a11y-cursor-white *{
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><path d='M6 4 L6 36 L14 28 L20 44 L26 42 L20 26 L34 26 Z' fill='white' stroke='black' stroke-width='2'/></svg>") 6 4, auto !important;
+}
+
+
+/* ---- Máscara / Guia (global — overlays) ---- */
+.reading-mask{
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  pointer-events: none;
+  background: rgba(0,0,0,.55);
+}
+
+.reading-guide{
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 9997;
+  pointer-events: none;
+  background: rgba(255, 230, 0, .85);
+  box-shadow: 0 0 0 2px rgba(0,0,0,.25);
+}
+
+/* =========================================================
+   REMOVER BORDA NO PAINEL (click/focus)
+   ========================================================= */
+#accessibility-panel .a11y-btn:focus,
+#accessibility-panel .a11y-btn:focus-visible,
+#accessibility-panel .a11y-btn:active,
+#accessibility-panel button:focus,
+#accessibility-panel button:focus-visible{
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* =========================================================
+   BOTÃO ATIVO (estado visual)
+   ========================================================= */
+#accessibility-panel .a11y-btn.is-active{
+  background: #002147 !important;
+  border-color: #002147 !important;
+}
+
+/* Segmented button ativo (no painel) */
+#accessibility-panel .seg-btn.is-active{
+  background: #002147 !important;
+  color: #fff !important;
+  border-color: #002147 !important;
+}
+
+
+#accessibility-panel .a11y-btn.is-active .btn-title,
+#accessibility-panel .a11y-btn.is-active .btn-desc{
+  color: #fff !important;
+}
+
+#accessibility-panel .a11y-btn.is-active:hover{
+  filter: brightness(1.03);
+}
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+.a11y-toast{
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%) translateY(10px);
+  z-index: 10000;
+
+  background: rgba(0,0,0,.85);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.a11y-toast.show{
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* =========================================================
+   FIX: AUMENTAR TEXTO também no FOOTER (Bootstrap/JSPUI)
+   Motivo: footer usa font-size fixo (px), então não escala com o scope
+   ========================================================= */
+
+/* Quando qualquer nível de texto estiver ativo, o footer deve herdar do scope */
+#a11y-scope.a11y-text-1 footer.navbar,
+#a11y-scope.a11y-text-2 footer.navbar,
+#a11y-scope.a11y-text-3 footer.navbar{
+  font-size: 1em !important;
+}
+
+/* Elementos comuns do footer (neste caso, é p.text-muted com 13px fixo) */
+#a11y-scope.a11y-text-1 footer .text-muted,
+#a11y-scope.a11y-text-2 footer .text-muted,
+#a11y-scope.a11y-text-3 footer .text-muted{
+  font-size: 1em !important;
+}
+
+/* Garante que textos/link do rodapé acompanhem o aumento */
+#a11y-scope.a11y-text-1 footer,
+#a11y-scope.a11y-text-1 footer * ,
+#a11y-scope.a11y-text-2 footer,
+#a11y-scope.a11y-text-2 footer * ,
+#a11y-scope.a11y-text-3 footer,
+#a11y-scope.a11y-text-3 footer *{
+  font-size: inherit !important;
+}
+
+/* Aumentar textos das tabelas do JSPUI */
+#a11y-scope.a11y-text-1 table,
+#a11y-scope.a11y-text-2 table,
+#a11y-scope.a11y-text-3 table {
+  font-size: 1em !important;
+}
+
+#a11y-scope.a11y-text-1 table *,
+#a11y-scope.a11y-text-2 table *,
+#a11y-scope.a11y-text-3 table * {
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+
+/* =========================================================
+   Cursor grande (preto / branco)
+   Aplica no site (scope) e opcionalmente no painel
+   ========================================================= */
+
+/* Use SVG em data-uri para não depender de arquivos */
+#a11y-scope.a11y-cursor-black,
+#a11y-scope.a11y-cursor-black * {
+  cursor: url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'>\
+<path d='M10 6 L10 36 L18 30 L24 44 L30 41 L24 27 L34 27 Z' fill='black' stroke='white' stroke-width='2'/>\
+</svg>") 4 4, auto !important;
+}
+
+#a11y-scope.a11y-cursor-white,
+#a11y-scope.a11y-cursor-white * {
+  cursor: url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'>\
+<path d='M10 6 L10 36 L18 30 L24 44 L30 41 L24 27 L34 27 Z' fill='white' stroke='black' stroke-width='2'/>\
+</svg>") 4 4, auto !important;
+}
+
+/* (Opcional) também no painel. Se não quiser, remova estes blocos */
+#accessibility-panel.a11y-cursor-black,
+#accessibility-panel.a11y-cursor-black * {
+  cursor: inherit !important;
+}
+#accessibility-panel.a11y-cursor-white,
+#accessibility-panel.a11y-cursor-white * {
+  cursor: inherit !important;
+}
+
+
+
